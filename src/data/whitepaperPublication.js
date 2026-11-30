@@ -3,7 +3,7 @@
  * The Spanish unified edition is not published. Do not invent its page count.
  */
 export const WHITEPAPER_PUBLICATION = {
-  version: "6.1",
+  version: "6.0",
   publishedAt: "2026-11-30",
   policyFile: "policies/dualkey_illustrative.rego",
   policyCommit: "5cd704a",
