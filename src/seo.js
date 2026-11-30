@@ -13,6 +13,7 @@ import {
   withLocale,
 } from "./routes.ts";
 import { ARTICLE, HYBRID_ARTICLE } from "./content.js";
+import { WHITEPAPER_PUBLICATION } from "./data/whitepaperPublication.js";
 import { pulseByPath } from "./data/pulseLibrary.ts";
 import { ARTICLE as ARTICLE_ES, HYBRID_ARTICLE as HYBRID_ARTICLE_ES } from "./content.es.js";
 
@@ -64,7 +65,7 @@ export const PAGE_SEO = {
   [WHITEPAPER_PATH]: {
     title: "Probabilistic Models Require Deterministic Governance | tshapedconsultant",
     description:
-      "Unified Edition v5.4 (23 pages): Dédalo™, DGOM™ and the Dual-Key Protocol. The illustrative policy is checked with OPA 1.22.4. Reference architectures are not production deployments.",
+      `Unified Edition v${WHITEPAPER_PUBLICATION.version} (${WHITEPAPER_PUBLICATION.en.pageCount} pages): Dédalo™, DGOM™ and the Dual-Key Protocol. The illustrative policy is checked with OPA 1.22.4. Reference architectures are not production deployments.`,
   },
   [HYBRID_PROFILES_PATH]: {
     title: `${HYBRID_ARTICLE.title} | tshapedconsultant`,

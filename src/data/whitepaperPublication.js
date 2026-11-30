@@ -3,8 +3,8 @@
  * The Spanish unified edition is not published. Do not invent its page count.
  */
 export const WHITEPAPER_PUBLICATION = {
-  version: "5.4",
-  publishedAt: "2026-11-25",
+  version: "6.0",
+  publishedAt: "2026-11-30",
   policyFile: "policies/dualkey_illustrative.rego",
   policyCommit: "5cd704a",
   evidenceStatus: "pdp-policy-tested",
@@ -12,9 +12,9 @@ export const WHITEPAPER_PUBLICATION = {
     status: "current",
     pdfPath: "/Probabilistic-Models-Require-Deterministic-Governance.pdf",
     archivePath: "/archive/Probabilistic-Models-Require-Deterministic-Governance-2026-11-16.pdf",
-    pageCount: 23,
-    bytes: 276335,
-    sha256: "873452882ceb3f6872bc75de25d88681f9f5a45444b4fb07262c316d47213e54",
+    pageCount: 16,
+    bytes: 608102,
+    sha256: "ca5b857ef498b0adfb0824dd7eaebe9bf361e586a969cd7a59aa2c178a593ad7",
   },
   es: {
     status: "pending",
