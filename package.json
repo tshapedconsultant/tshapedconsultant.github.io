@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "node --experimental-strip-types scripts/write-pulse-catalog.mjs && tsc --noEmit && vite build",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "opa:install": "node scripts/install-opa.mjs",
     "csp:hash": "node scripts/csp-hash.mjs",

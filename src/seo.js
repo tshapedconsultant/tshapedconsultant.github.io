@@ -14,7 +14,7 @@ import {
 } from "./routes.ts";
 import { ARTICLE, HYBRID_ARTICLE } from "./content.js";
 import { WHITEPAPER_PUBLICATION } from "./data/whitepaperPublication.js";
-import { pulseByPath } from "./data/pulseLibrary.ts";
+import { pulseCatalogByPath } from "./data/pulseCatalog.ts";
 import { ARTICLE as ARTICLE_ES, HYBRID_ARTICLE as HYBRID_ARTICLE_ES } from "./content.es.js";
 
 export const ORIGIN = "https://tshapedconsultant.com";
@@ -147,7 +147,7 @@ export function pageSeoFor(pathname) {
   const locale = localeFromPath(pathname);
   const path = stripLocale(pathname);
   const table = locale === "es" ? PAGE_SEO_ES : PAGE_SEO;
-  const pulse = pulseByPath(pathname, locale);
+  const pulse = pulseCatalogByPath(pathname, locale);
   if (pulse) {
     const headline = pulse.title.replace(/\s+/g, " ").trim();
     return {
@@ -189,7 +189,7 @@ export function alternateUrls(pathname) {
 export function jsonLdForPath(pathname) {
   const locale = localeFromPath(pathname);
   const base = jsonLdForLocale(locale);
-  const pulse = pulseByPath(pathname, locale);
+  const pulse = pulseCatalogByPath(pathname, locale);
   if (!pulse?.seoTitle) return base;
   const url = absoluteUrl(pathname);
   return {

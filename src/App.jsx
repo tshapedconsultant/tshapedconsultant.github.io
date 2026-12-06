@@ -1,27 +1,15 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import Whitepaper from "./Whitepaper.jsx";
-import Article from "./Article.jsx";
-import HybridProfiles from "./HybridProfiles.jsx";
-import EuAiActMapping from "./pages/EuAiActMapping";
-import DualKeyProtocol from "./pages/DualKeyProtocol";
-import WhitepaperEs from "./pages/WhitepaperEs.jsx";
-import ArticleEs from "./pages/ArticleEs.jsx";
-import HybridProfilesEs from "./pages/HybridProfilesEs.jsx";
-import InsightArticle from "./pages/InsightArticle.jsx";
-import AiRuntimeRiskCheckPage from "./pages/AiRuntimeRiskCheckPage";
-import PrivacyPage from "./pages/PrivacyPage";
 import AiRuntimeRiskCheck from "./components/AiRuntimeRiskCheck";
 import DiagnosticForm from "./components/DiagnosticForm.jsx";
-import WhitepaperDownloadGate from "./components/WhitepaperDownloadGate.jsx";
-import { pulseByPath } from "./data/pulseLibrary.ts";
-import { Icon } from "./Icons.jsx";
 import Picture from "./components/Picture.jsx";
-import DedaloHub from "./pages/DedaloHub";
+import WhitepaperDownloadGate from "./components/WhitepaperDownloadGate.jsx";
+import { pulseCatalogByPath } from "./data/pulseCatalog.ts";
 import { WORKING_WITH_AI } from "./data/workingWithAi";
-import { trackEvent } from "./lib/analytics";
-import { useI18n } from "./i18n/LocaleContext";
+import { Icon } from "./Icons.jsx";
 import { applyDocumentHead } from "./i18n/documentHead.js";
+import { useI18n } from "./i18n/LocaleContext";
+import { trackEvent } from "./lib/analytics";
 import {
   ARTICLE,
   HYBRID_ARTICLE,
@@ -47,6 +35,19 @@ import {
   localeFromPath,
   withLocale,
 } from "./routes";
+
+const Whitepaper = lazy(() => import("./Whitepaper.jsx"));
+const Article = lazy(() => import("./Article.jsx"));
+const HybridProfiles = lazy(() => import("./HybridProfiles.jsx"));
+const EuAiActMapping = lazy(() => import("./pages/EuAiActMapping"));
+const DualKeyProtocol = lazy(() => import("./pages/DualKeyProtocol"));
+const WhitepaperEs = lazy(() => import("./pages/WhitepaperEs.jsx"));
+const ArticleEs = lazy(() => import("./pages/ArticleEs.jsx"));
+const HybridProfilesEs = lazy(() => import("./pages/HybridProfilesEs.jsx"));
+const InsightArticle = lazy(() => import("./pages/InsightArticle.jsx"));
+const AiRuntimeRiskCheckPage = lazy(() => import("./pages/AiRuntimeRiskCheckPage"));
+const PrivacyPage = lazy(() => import("./pages/PrivacyPage"));
+const DedaloHub = lazy(() => import("./pages/DedaloHub"));
 
 function prefersReducedMotion() {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -77,7 +78,7 @@ function viewFromLocation(pathname, hash) {
   if (ARTICLE_PAGES[raw]) {
     return ARTICLE_PAGES[raw];
   }
-  if (pulseByPath(pathname, localeFromPath(pathname))) return "insight";
+  if (pulseCatalogByPath(pathname, localeFromPath(pathname))) return "insight";
   if (!isAppPath(pathname)) return "notfound";
   return "home";
 }
@@ -93,7 +94,7 @@ function scrollToHash() {
     isWhitepaperPath(pathname) ||
     isHybridProfilesPath(pathname) ||
     isMontesquieuPath(pathname) ||
-    pulseByPath(pathname, localeFromPath(pathname))
+    pulseCatalogByPath(pathname, localeFromPath(pathname))
   ) {
     const section = window.location.hash.replace(/^#/, "");
     requestAnimationFrame(() => {
@@ -678,6 +679,7 @@ export default function App() {
       </header>
 
       <main id="main" tabIndex={-1} inert={menuOpen ? true : undefined}>
+        <Suspense fallback={null}>
         {view === "riskcheck" ? (
           <AiRuntimeRiskCheckPage />
         ) : view === "privacy" ? (
@@ -1012,7 +1014,7 @@ export default function App() {
                         key={`hr-featured-${locale}`}
                         controls
                         playsInline
-                        preload="metadata"
+                        preload="none"
                         poster={FEATURED_HR_COPILOT.poster}
                         width={1280}
                         height={800}
@@ -1154,7 +1156,7 @@ export default function App() {
                               key={locale}
                               controls
                               playsInline
-                              preload="metadata"
+                              preload="none"
                               poster={project.poster}
                               width={project.videoWidth || 1280}
                               height={project.videoHeight || 806}
@@ -1179,7 +1181,7 @@ export default function App() {
                               key={`${locale}-schema`}
                               controls
                               playsInline
-                              preload="metadata"
+                              preload="none"
                               poster={project.schemaPoster}
                               width={project.schemaVideoWidth || project.videoWidth || 1600}
                               height={project.schemaVideoHeight || project.videoHeight || 948}
@@ -2084,6 +2086,7 @@ export default function App() {
 
           </>
         )}
+        </Suspense>
       </main>
 
       <footer className="foot" inert={menuOpen ? true : undefined}>

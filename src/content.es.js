@@ -10,7 +10,7 @@ import {
   WHITEPAPER_PDF_ES,
   WHITEPAPER_PUBLICATION,
 } from "./content.js";
-import { pulseInsights } from "./data/pulseLibrary.ts";
+import { pulseInsights } from "./data/pulseCatalog.ts";
 
 export {
   CASE_STUDY_PDF,

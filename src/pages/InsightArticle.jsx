@@ -1,5 +1,6 @@
+import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { pulseByPath } from "../data/pulseLibrary";
+import { pulseCatalogByPath } from "../data/pulseCatalog";
 import { trackEvent } from "../lib/analytics";
 import { localeFromPath, withLocale } from "../routes";
 
@@ -42,8 +43,29 @@ function Block({ block }) {
 export default function InsightArticle() {
   const { pathname } = useLocation();
   const locale = localeFromPath(pathname);
-  const article = pulseByPath(pathname, locale);
-  if (!article) return null;
+  const catalog = pulseCatalogByPath(pathname, locale);
+  const [article, setArticle] = useState(null);
+
+  useEffect(() => {
+    let live = true;
+    import("../data/pulseLibrary").then((mod) => {
+      if (!live) return;
+      setArticle(mod.pulseByPath(pathname, locale) ?? null);
+    });
+    return () => {
+      live = false;
+    };
+  }, [pathname, locale]);
+
+  if (!catalog && !article) return null;
+  if (!article) {
+    return (
+      <article className="paper article-page">
+        <p className="paper-kicker">{locale === "es" ? "Ensayo" : "Essay"}</p>
+        <h1>{catalog?.title.replace(/\s+/g, " ").trim()}</h1>
+      </article>
+    );
+  }
   const home = `${withLocale("/", locale)}#insights`;
   const published = article.published.slice(0, 10);
 

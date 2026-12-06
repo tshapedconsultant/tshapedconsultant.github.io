@@ -1,4 +1,4 @@
-import { pulseInsights } from "./data/pulseLibrary.ts";
+import { pulseInsights } from "./data/pulseCatalog.ts";
 import { WHITEPAPER_PUBLICATION, publishedFileHref } from "./data/whitepaperPublication.js";
 
 export const COVER = "/cover.png";

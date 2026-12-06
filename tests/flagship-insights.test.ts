@@ -199,7 +199,7 @@ test("home videos do not use the invalid loading attribute", () => {
   assert.ok(videos.length >= 3);
   for (const video of videos) {
     assert.equal(video.includes("loading="), false);
-    assert.match(video, /preload="metadata"/);
+    assert.match(video, /preload="none"/);
     assert.match(video, /\bwidth=/);
     assert.match(video, /\bheight=/);
   }
