@@ -64,7 +64,7 @@ export const PATH_SELECTOR = {
       id: "direct",
       tab: "Comprador",
       title: "Ruta directa",
-      role: "Para CTOs, CISOs, Heads of AI, Risk y responsables de tecnología",
+      role: "Para CTOs, CISOs, responsables de IA, de Riesgo y de tecnología",
       cta: "Comprobar el riesgo de mi sistema",
       steps: ["AI Runtime Risk Check", "AI Governance Snapshot", "Blueprint"],
       target: "risk-check",
@@ -260,7 +260,7 @@ export const HERO_PROOF_METRICS = [
   },
   {
     metric: "Revisión de 24 registros",
-    detail: "Revisor independiente · Piloto de validación JRS (2026)",
+    detail: "Revisor independiente · Justification Review Standard (2026)",
     href: "#case-studies",
   },
   {
@@ -309,11 +309,11 @@ export const LEADERSHIP_MENTORING = {
     },
     {
       id: "jrs-pilot",
-      kind: "Revisor Independiente de Aseguramiento · 2026",
-      org: "JRS AI-Assisted Records Validation Pilot · Panel internacional",
-      title: "Revisión de Auditabilidad y Defensibilidad (24 registros)",
+      kind: "Revisor independiente · julio 2026",
+      org: "Justification Review Standard (JRS) · Piloto de validación de registros asistidos por IA",
+      title: "Decision Reconstruction Risk · revisión de 24 registros",
       text:
-        "Revisión independiente de 24 registros sobre si expedientes asistidos por IA pueden reconstruirse y defenderse. El piloto de JRS está en validación y no establece eficacia sobre expedientes reales de una organización. Fue un rol de revisión, no un sistema que yo desplegara.",
+        "Revisión independiente completa de 24 registros sobre si un expediente asistido por IA puede reconstruirse y defenderse por sí solo. El piloto está en validación y no establece eficacia sobre expedientes reales de una organización. Fue un rol de revisión, no un sistema que yo desplegara.",
     },
     {
       id: "cocomind-delivery",
@@ -566,28 +566,39 @@ export const CASE_STUDIES = {
     },
     {
       id: "jrs-pilot",
-      kicker: "Revisión independiente · 2026",
-      client: "JRS",
+      kicker: "Validación independiente · Panel internacional (julio 2026)",
+      client: "Justification Review Standard (JRS)",
       sector: "Expedientes asistidos por IA",
-      title: "Piloto de validación de 24 registros",
-      role: "Revisor independiente · no es el dueño del sistema",
+      title: "Piloto de validación de registros asistidos por IA",
+      role: "Revisor independiente · panel de 24 registros",
       problem:
-        "¿Puede un expediente asistido por IA reconstruirse y defenderse por alguien que no estuvo en la decisión original?",
+        "Cuando la IA redacta o resume expedientes organizativos o decisiones de alto impacto, una prosa fluida puede crear Decision Reconstruction Risk (DRR): un revisor posterior no puede reconstruir, solo con el expediente, cómo se llegó a la conclusión.",
       approach: [
-        "Participé como revisor independiente en el JRS AI-Assisted Records Validation Pilot de Phillip Wikes, en un panel internacional.",
-        "Completé la revisión de los 24 registros sobre si esos expedientes pueden reconstruirse y defenderse.",
+        "Completé la revisión independiente de los 24 registros en el JRS AI-Assisted Records Validation Pilot de Phillip Wikes, un panel internacional sobre si los expedientes asistidos por IA pueden reconstruirse y defenderse.",
+        "Evalué el Decision Reconstruction Risk en ese conjunto: si un revisor posterior puede reconstruir cómo se llegó a la conclusión solo con el expediente, con independencia de quienes lo produjeron.",
+        "Llevé esas lagunas del expediente al punto en que se construye el sistema — identidad, política aplicada y ciclo de vida del software — cerca del EU AI Act y de ISO/IEC 42001. Es el enfoque que describió Phillip Wikes. JRS en sí es un estándar de revisión documental, no un marco de gobernanza de IA ni un sustituto de esos regímenes.",
       ],
       outcomes: [
-        "Revisión independiente de 24 registros completada.",
-        "La revisión pone a prueba la reconstruibilidad y la defensibilidad. No es un despliegue en producción.",
+        "Revisión independiente completa de los 24 registros en el panel internacional de validación.",
+        "La prueba fue el Decision Reconstruction Risk. No es un despliegue en producción, ni un hallazgo de que el piloto funcione sobre expedientes reales de una organización.",
       ],
       governance:
-        "JRS afirma que el piloto está en validación y no establece eficacia sobre expedientes reales de una organización.",
-      note: "Evidencia de revisión de aseguramiento. Andrés no diseñó ni desplegó el sistema revisado. La participación fue como revisor independiente, a título personal, en un piloto que sigue en validación.",
-      scanProblem: "Si un expediente asistido por IA puede reconstruirse y defenderse por un revisor independiente.",
-      scanResult: "Revisión de 24 registros completada. Fase de validación: no es un sistema de producción con nombre.",
-      link: "https://www.jrsstandard.com/ai-governance-record.html",
-      linkLabel: "Registro de gobernanza de IA de JRS",
+        "Un expediente defendible es un resultado de ingeniería, no un relato añadido después. Reducir el Decision Reconstruction Risk exige que la identidad, la política aplicada, la atribución de la fuente y la disposición humana estén en el expediente desde el ciclo de vida del software. JRS pregunta si ese expediente se sostiene solo. Está en validación, no establece eficacia sobre expedientes reales de una organización, y no es una declaración de conformidad con el EU AI Act ni con ISO/IEC 42001.",
+      note: "Revisor independiente en el piloto de 2026, a título personal. Andrés no diseñó ni desplegó el sistema revisado. No es asesoramiento jurídico.",
+      scanProblem:
+        "Un expediente asistido por IA puede dejar Decision Reconstruction Risk: un revisor posterior no reconstruye la conclusión solo con el registro.",
+      scanResult: "Revisión de 24 registros completada. Fase de validación: no es un sistema de producción.",
+      link: "https://www.jrsstandard.com/decision-reconstruction-risk.html",
+      linkLabel: "Decision Reconstruction Risk (JRS)",
+      quote: {
+        paragraphs: [
+          "Tuve el placer de trabajar con Andrés como revisor independiente en el JRS AI-Assisted Records Validation Pilot, un panel internacional que examina si los registros asistidos por IA pueden reconstruirse y defenderse de forma independiente. Andrés completó la revisión íntegra de los 24 registros con rigor, cuidado y un criterio genuinamente independiente.",
+          "Lo que aportó es exactamente el enfoque que este trabajo necesita: un arquitecto de IA responsable que gobierna estos sistemas allí donde se construyen, cerca del EU AI Act, ISO 42001 y del propio ciclo de vida del software. Esa perspectiva, la de alguien que piensa en la rendición de cuentas en el momento en que se diseña un sistema y no después, se notó en la calidad y la consistencia de las revisiones.",
+          "Andrés sería un activo para cualquier organización que construya o gobierne la IA de forma responsable, y para cualquier esfuerzo en la intersección de sistemas de IA, expedientes y rendición de cuentas. Recomiendo a Andrés sin reservas.",
+        ],
+        note: "Traducción del original en LinkedIn, 21 de julio de 2026.",
+        cite: "Phillip Wikes, Founder & Principal, Justification Review Standard (JRS) · Decision Reconstruction Risk (DRR) · AI-Assisted Documentation Review · Former Lead Civil Rights Officer. Creator, Justification Review Standard (JRS). LinkedIn, 21 de julio de 2026.",
+      },
     },
   ],
   teardownsTitle: "Despieces de arquitectura y planos operativos",

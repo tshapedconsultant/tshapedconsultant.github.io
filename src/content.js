@@ -256,7 +256,7 @@ export const HERO_PROOF_METRICS = [
   },
   {
     metric: "24-record review",
-    detail: "Independent reviewer · JRS validation pilot (2026)",
+    detail: "Independent reviewer · Justification Review Standard (2026)",
     href: "#case-studies",
   },
   {
@@ -305,11 +305,11 @@ export const LEADERSHIP_MENTORING = {
     },
     {
       id: "jrs-pilot",
-      kind: "Independent Assurance Reviewer · 2026",
-      org: "JRS AI-Assisted Records Validation Pilot · International Panel",
-      title: "24-Record Auditability & Defensibility Review",
+      kind: "Independent Reviewer · July 2026",
+      org: "Justification Review Standard (JRS) · AI-Assisted Records Validation Pilot",
+      title: "Decision Reconstruction Risk · 24-record review",
       text:
-        "Completed a 24-record independent review of whether AI-assisted records can be reconstructed and defended. The JRS pilot is in validation and does not establish effectiveness on live organisational records. This was a review role, not a system I deployed.",
+        "Completed the full 24-record independent review of whether AI-assisted records can be reconstructed and defended on their own. The pilot is in validation and does not establish effectiveness on live organisational records. This was a review role, not a system I deployed.",
     },
     {
       id: "cocomind-delivery",
@@ -561,28 +561,38 @@ export const CASE_STUDIES = {
     },
     {
       id: "jrs-pilot",
-      kicker: "Independent review · 2026",
-      client: "JRS",
+      kicker: "Independent validation · International panel (July 2026)",
+      client: "Justification Review Standard (JRS)",
       sector: "AI-assisted records",
-      title: "24-record validation pilot",
-      role: "Independent reviewer · not the system owner",
+      title: "AI-Assisted Records Validation Pilot",
+      role: "Independent reviewer · 24-record panel",
       problem:
-        "Can an AI-assisted record be reconstructed and defended by someone who was not in the original decision?",
+        "When AI drafts or summarises organisational or high-stakes decision records, fluent text can create Decision Reconstruction Risk (DRR): a later reviewer cannot reconstruct how a conclusion was reached from the record alone.",
       approach: [
-        "Joined Phillip Wikes’s JRS AI-Assisted Records Validation Pilot as an independent reviewer on an international panel.",
-        "Completed the full 24-record review of whether those records can be reconstructed and defended.",
+        "Completed the full 24-record independent review on Phillip Wikes’s JRS AI-Assisted Records Validation Pilot, an international panel on whether AI-assisted records can be reconstructed and defended.",
+        "Assessed Decision Reconstruction Risk across that set: whether a later reviewer can rebuild how a conclusion was reached from the record alone, independent of the people who produced it.",
+        "Read those record-level gaps back to where the system is built — identity, applied policy, and the software lifecycle — close to the EU AI Act and ISO/IEC 42001. That is the vantage point Phillip Wikes described. JRS itself is a documentation-review standard, not an AI-governance framework and not a substitute for those regimes.",
       ],
       outcomes: [
-        "Full 24-record independent review completed.",
-        "The review tests reconstructability and defensibility. It is not a production deployment.",
+        "Completed the full 24-record independent review on the international validation panel.",
+        "The test was Decision Reconstruction Risk. It is not a production deployment, and it is not a finding that the pilot works on live organisational records.",
       ],
       governance:
-        "JRS states that the pilot is in validation and does not establish effectiveness on live organisational records.",
-      note: "Assurance-review evidence. Andrés did not design or deploy the system under review. Participation was as an independent reviewer, in a personal capacity, on a pilot that is still in validation.",
-      scanProblem: "Whether an AI-assisted record can be reconstructed and defended by an independent reviewer.",
-      scanResult: "24-record review completed. Validation phase — not a named production system.",
-      link: "https://www.jrsstandard.com/ai-governance-record.html",
-      linkLabel: "JRS AI governance record",
+        "A defensible record is an engineering outcome, not a narrative added after the fact. Reducing Decision Reconstruction Risk means identity, applied policy, source attribution, and human disposition have to be in the record from the software lifecycle. JRS asks whether that record can stand on its own. It is in validation, it does not establish effectiveness on live organisational records, and it is not a claim of EU AI Act or ISO/IEC 42001 conformity.",
+      note: "Independent reviewer on the 2026 pilot, in a personal capacity. Andrés did not design or deploy the system under review. Not legal advice.",
+      scanProblem:
+        "Fluent AI-assisted records can leave Decision Reconstruction Risk: a later reviewer cannot rebuild the conclusion from the record alone.",
+      scanResult: "24-record review completed. Validation phase — not a production system.",
+      link: "https://www.jrsstandard.com/decision-reconstruction-risk.html",
+      linkLabel: "Decision Reconstruction Risk (JRS)",
+      quote: {
+        paragraphs: [
+          "I had the pleasure of working with Andres as an independent reviewer on the JRS AI-Assisted Records Validation Pilot, an international panel examining whether AI-assisted records can be independently reconstructed and defended. Andres completed the full 24-record review with rigor, care, and genuinely independent judgment.",
+          "What Andres brought is exactly the vantage point this work needs: a responsible-AI architect who governs these systems where they are built, close to the EU AI Act, ISO 42001, and the software lifecycle itself. That perspective, someone who thinks about accountability at the point a system is designed rather than after the fact, showed in the quality and consistency of the reviews.",
+          "Andres would be an asset to any organization building or governing AI responsibly, and to any effort working at the intersection of AI systems, records, and accountability. I recommend Andres without reservation.",
+        ],
+        cite: "Phillip Wikes, Founder & Principal, Justification Review Standard (JRS) · Decision Reconstruction Risk (DRR) · AI-Assisted Documentation Review · Former Lead Civil Rights Officer. Signed: Creator, Justification Review Standard (JRS). LinkedIn, 21 July 2026.",
+      },
     },
   ],
   teardownsTitle: "Architecture Teardowns & Operating Blueprints",

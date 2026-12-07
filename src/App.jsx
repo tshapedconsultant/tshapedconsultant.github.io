@@ -1112,6 +1112,18 @@ export default function App() {
                         <h4>{t.cases.governance}</h4>
                         <p>{openStudy.governance}</p>
                       </aside>
+                      {openStudy.quote ? (
+                        <blockquote className="case-quote">
+                          <h4>{t.cases.endorsement}</h4>
+                          {(openStudy.quote.paragraphs || [openStudy.quote.text]).map((paragraph) => (
+                            <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+                          ))}
+                          {openStudy.quote.note ? <p className="case-quote-note">{openStudy.quote.note}</p> : null}
+                          <footer>
+                            <cite>{openStudy.quote.cite}</cite>
+                          </footer>
+                        </blockquote>
+                      ) : null}
                       <p className="case-note">{openStudy.note}</p>
                       {openStudy.pdf ? (
                         <a className="btn btn-solid" href={openStudy.pdf} download>

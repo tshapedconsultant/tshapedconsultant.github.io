@@ -2496,6 +2496,34 @@ a:hover {
   font-size: 0.8rem;
 }
 
+.case-quote {
+  margin: 0 0 1.1rem;
+  padding: 0.9rem 1rem;
+  border-left: 3px solid var(--gold);
+}
+
+.case-quote h4,
+.case-quote p,
+.case-quote footer {
+  margin: 0;
+}
+
+.case-quote p + p {
+  margin-top: 0.75rem;
+}
+
+.case-quote-note,
+.case-quote footer {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.case-quote cite {
+  font-style: normal;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
 .case-note {
   margin: 0 0 1.1rem;
   font-size: 0.88rem;
@@ -3836,7 +3864,15 @@ details.mobile-disclose > summary:focus-visible {
 
   #site-nav.open {
     display: flex;
-    max-height: calc(100svh - var(--header-h) - 0.75rem);
+    position: fixed;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    z-index: 40;
+    height: calc(100dvh - var(--header-h));
+    max-height: calc(100dvh - var(--header-h));
+    border-inline: 0;
+    padding: 0.75rem 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
     overflow-y: auto;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
@@ -5839,7 +5875,7 @@ details.mobile-disclose > summary:focus-visible {
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 620px) {
   .nav-cta-bar .nav-cta-full {
     display: none;
   }
