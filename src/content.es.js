@@ -163,12 +163,12 @@ export const FEATURED_HR_COPILOT = {
     "3. Allowlist cerrada de herramientas",
     "4. Autorización contextual por fila e identidad",
     "5. Compuerta de aprobación humana (HITL)",
-    "6. Prevención de fuga de datos (DLP) en salida",
+    "6. DLP europeo de salida: NIF, IBAN español y patrones de abuso de mercado del MAR (Reglamento (UE) 596/2014)",
     "7. Higiene y bloqueo de secretos/credenciales",
-    "8. Traza de decisión con hash SHA-256 a prueba de manipulación para SIEM y auditoría, con canonicalización Unicode antes del hash",
+    "8. Cadena de auditoría SHA-256 a prueba de manipulación, tras canonicalización Unicode NFKC y plegado de homógrafos",
   ],
   assurance:
-    "Los ocho controles están mapeados al OWASP LLM Top 10 (2025) y al OWASP Agentic Top 10 (2026), incluidos ASI01–ASI05. La inyección indirecta de prompt es un freno sobre datos y notas de terceros que recuperan las herramientas, no solo sobre el prompt que escribe la persona usuaria.",
+    "El paquete tgi/ actual es lo que validan 41 tests: @governed_tool bloquea la inyección indirecta de prompt en la lectura de herramientas, no solo en el prompt de la persona usuaria; el texto se canonicaliza con Unicode NFKC y plegado de homógrafos antes de la cadena SHA-256; el DLP europeo cubre NIF, IBAN español y el MAR (UE) 596/2014. Los ocho controles están mapeados al OWASP LLM Top 10 (2025) y al OWASP Agentic Top 10 (2026), incluidos ASI01–ASI05. TGI v1 se demuestra en esta página. No es un repositorio público de GitHub.",
   resultClaim: "La demostración no produjo hallazgos sensibles en el conjunto de pruebas utilizado.",
   scopeNote:
     "Resultado acotado exclusivamente al conjunto de pruebas sintéticas de esta demostración. Ningún control elimina todo el riesgo ni sustituye las pruebas en el entorno real del cliente.",
@@ -249,8 +249,8 @@ export const ENABLEMENT_PROGRAMS = {
 
 export const HERO_PROOF_METRICS = [
   {
-    metric: "6 sistemas ejecutables",
-    detail: "Planos de control abiertos y demos en vivo",
+    metric: "7 sistemas ejecutables",
+    detail: "Planos de control de referencia y demos en vivo",
     href: "#projects",
   },
   {
@@ -1205,36 +1205,27 @@ export const PROJECTS = [
   },
   {
     num: "02",
-    name: "Enterprise AI Risk Console",
-    category: "Demo / PoC · trazabilidad que evidencia manipulación",
-    href: "https://github.com/tshapedconsultant/enterprise-ai-risk",
-    liveHref: "https://enterprise-ai-risk.onrender.com",
-    stack: "FastAPI · YAML profiles · Jira gates · hash-chained audit",
-    summary:
-      "Demo/PoC de riesgo de proveedor, controles como código, compuertas humanas y evidencia. Triaje determinista a partir de perfiles YAML validados — la evidencia ausente nunca reduce el riesgo residual. La cadena hash local evidencia manipulación; no es almacenamiento WORM ni una firma de cada decisión. HMAC-SHA256 cubre el cuerpo del webhook de Jira. Los anclajes Rekor y S3 son opcionales y están apagados por defecto. Las menciones al EU AI Act, ISO 42001 y NIST son solo de alineación. Esta demo no acredita conformidad con DORA.",
-    outcome:
-      "Demo de gobernanza de proveedores: motor de reglas, HMAC del cuerpo del webhook de Jira y paquetes de evidencia en CI. Trazabilidad que evidencia manipulación, no almacenamiento inmutable, y no conformidad con DORA.",
-  },
-  {
-    num: "03",
     name: "RAG Security Validator",
     category: "RAG / seguridad de recuperación",
+    href: "https://github.com/tshapedconsultant/rag-security-validator",
     liveHref: "https://rag-security-validator-demo.onrender.com",
     liveCta: "Abrir la demo en vivo",
-    stack: "Streamlit · firmas YAML · decodificación defensiva · juez LLM opcional",
+    stack: "Apache-2.0 · evals/ · DECISIONS.md · Streamlit",
+    lead: "Arnés evals/ offline y DECISIONS.md, Apache-2.0.",
     summary:
-      "Una compuerta para prompts y documentos no confiables antes de indexarlos o enviarlos al modelo. Las heurísticas siempre se ejecutan. Juez LLM opcional para paráfrasis residuales. Una capa en una pila de defensa en profundidad — no un producto completo contra prompt injection.",
+      "Una compuerta para prompts y documentos no confiables antes de indexarlos o enviarlos al modelo. El arnés evals/ offline y DECISIONS.md registran las compuertas y los límites. Las heurísticas siempre se ejecutan. Juez LLM opcional para paráfrasis residuales. Una capa en una pila de defensa en profundidad — no un producto completo contra prompt injection.",
     outcome:
       "Sube el coste del atacante en inyección de instrucciones y contrabando codificado en el límite del RAG. Capa de detección y contención; combinar con procedencia, mínimo privilegio y aprobación humana en acciones de alto impacto.",
   },
   {
-    num: "04",
+    num: "03",
     name: "Enterprise Data Analyst Agent",
     category: "IA agéntica / controles de runtime",
     href: "https://github.com/tshapedconsultant/Enterprise-Data-Analyst-Agent",
-    stack: "LangGraph · FastAPI · OpenAI · AST guards",
+    stack: "Apache-2.0 · evals/ · DECISIONS.md · LangGraph",
+    lead: "Arnés evals/ offline y DECISIONS.md, Apache-2.0.",
     summary:
-      "Agentes más gobernanza sobre la ejecución. El grafo posee el flujo; el modelo propone; reglas deterministas enrutan, reintentan y acotan el SQL de solo lectura.",
+      "Agentes más gobernanza sobre la ejecución. El arnés evals/ offline y DECISIONS.md registran las compuertas. El grafo posee el flujo; el modelo propone; reglas deterministas enrutan, reintentan y acotan el SQL de solo lectura.",
     video: "/demo-final-castellano.mp4",
     poster: "/demo-final-castellano-poster.jpg",
     captions: "/demo-final-castellano.es.vtt",
@@ -1244,7 +1235,32 @@ export const PROJECTS = [
       "Rendición de cuentas y trazabilidad en un sistema de reporting agéntico — la Jaula Determinista aplicada a la ejecución de consultas.",
   },
   {
+    num: "04",
+    name: "Predictive Responsible Maintenance",
+    category: "Referencia industrial · paquete de evidencia",
+    href: "https://github.com/tshapedconsultant/Predictive-Responsible-Maintenance",
+    stack: "Apache-2.0 · paquete de evidencia SHA-256 · tests offline",
+    lead: "Referencia industrial Apache-2.0 con un paquete de evidencia SHA-256 offline.",
+    summary:
+      "Mantenimiento predictivo basado en evidencia, sobre un dataset industrial público. scripts/export_evidence_pack.py escribe un JSON canónico y un sidecar SHA-256, offline y sin llamada de red. El repositorio público no incluye un arnés evals/ ni un DECISIONS.md. No es un despliegue en una planta real.",
+    outcome:
+      "Una estimación de riesgo se puede comprobar contra un sidecar SHA-256 antes de usarla para parar una línea. No es un sistema de mantenimiento en producción.",
+  },
+  {
     num: "05",
+    name: "Enterprise AI Risk Console",
+    category: "Demo / PoC · trazabilidad que evidencia manipulación",
+    href: "https://github.com/tshapedconsultant/enterprise-ai-risk",
+    liveHref: "https://enterprise-ai-risk.onrender.com",
+    stack: "FastAPI · YAML profiles · Jira gates · hash-chained audit",
+    lead: "La cadena hash local evidencia manipulación; no es almacenamiento WORM ni acredita conformidad con DORA.",
+    summary:
+      "Demo/PoC de riesgo de proveedor, controles como código, compuertas humanas y evidencia. Triaje determinista a partir de perfiles YAML validados — la evidencia ausente nunca reduce el riesgo residual. La cadena hash local evidencia manipulación; no es almacenamiento WORM ni una firma de cada decisión. HMAC-SHA256 cubre el cuerpo del webhook de Jira. Los anclajes Rekor y S3 son opcionales y están apagados por defecto. Las menciones al EU AI Act, ISO 42001 y NIST son solo de alineación. Esta demo no acredita conformidad con DORA.",
+    outcome:
+      "La cadena hash local evidencia manipulación; no es almacenamiento WORM ni acredita conformidad con DORA.",
+  },
+  {
+    num: "06",
     name: "Porto Seguro Compliance Hub",
     category: "IA regulada / evidencia EIPD",
     href: "https://github.com/tshapedconsultant/porto-seguro-compliance-hub",
@@ -1274,7 +1290,7 @@ export const PROJECTS = [
       "Mapea los arts. 9–15 del Reglamento de IA y el art. 35 RGPD a controles ejecutables y un pack EIPD. Datos de demo anonimizados; firma de responsable/DPO hipotética. No es una consulta previa del artículo 36.",
   },
   {
-    num: "06",
+    num: "07",
     name: "Automated Red Teaming for Safety-Critical AI",
     category: "Azure / compuertas de promoción en CI",
     stack: "GARAK · severidad de sector · evidencia forense · monitor SOC · compuerta de CI",
@@ -1482,7 +1498,7 @@ export const CREDENTIAL_GROUPS = [
       },
       {
         kind: "Implementaciones",
-        title: "Implementaciones abiertas de referencia",
+        title: "Implementaciones de referencia",
         detail: "github.com/tshapedconsultant",
         href: "https://github.com/tshapedconsultant?tab=repositories",
       },

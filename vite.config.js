@@ -71,7 +71,7 @@ const NOSCRIPT_ES = `<noscript>
           <a href="/es/#hr-copilot-case">Ver la demo técnica</a>
         </p>
         <ul>
-          <li>6 sistemas ejecutables — Planos de control abiertos y demos en vivo</li>
+          <li>7 sistemas ejecutables — Planos de control de referencia y demos en vivo</li>
           <li>~30 % menos tiempo — Entrega cliente CRM multiagente gobernado (Coco Mind)</li>
           <li>Panel de 24 registros — Revisor independiente, Piloto de validación JRS (2026)</li>
           <li>Mentor y ponente — AImpacto Hackathon (MIL e IE), AI Safety Meetup</li>

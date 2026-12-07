@@ -159,12 +159,12 @@ export const FEATURED_HR_COPILOT = {
     "3. Closed tool allowlist",
     "4. Contextual row-level & identity authorisation",
     "5. Human-in-the-loop (HITL) approval gate",
-    "6. Output Data Loss Prevention (DLP)",
+    "6. European output DLP: NIF, Spanish IBAN, and market-abuse patterns under MAR (Regulation (EU) 596/2014)",
     "7. Secret & credential hygiene blocking",
-    "8. SHA-256 tamper-evident decision trace for SIEM and audit, with Unicode canonicalization before the hash",
+    "8. SHA-256 tamper-evident audit chain, after Unicode NFKC canonicalization and homoglyph folding",
   ],
   assurance:
-    "The eight controls are mapped to the OWASP LLM Top 10 (2025) and the OWASP Agentic Top 10 (2026), including ASI01–ASI05. Indirect prompt injection is treated as a brake on data and notes retrieved by tools, not only on the prompt the user typed.",
+    "The current tgi/ package is what 41 tests validate: @governed_tool blocks indirect prompt injection on tool reads, not only on the user prompt; text is canonicalized with Unicode NFKC and homoglyph folding before the SHA-256 chain; European DLP covers NIF, Spanish IBAN, and MAR (EU) 596/2014. The eight controls are mapped to the OWASP LLM Top 10 (2025) and the OWASP Agentic Top 10 (2026), including ASI01–ASI05. TGI v1 is demonstrated on this page. It is not a public GitHub repository.",
   resultClaim: "The demonstration produced no sensitive findings across the test suite used.",
   scopeNote:
     "Outcome strictly bounded to the synthetic test suite of this demonstration. No control eliminates all risk or replaces testing in the client's production environment.",
@@ -245,8 +245,8 @@ export const ENABLEMENT_PROGRAMS = {
 
 export const HERO_PROOF_METRICS = [
   {
-    metric: "6 runnable systems",
-    detail: "Open reference control planes & live demos",
+    metric: "7 runnable systems",
+    detail: "Reference control planes & live demos",
     href: "#projects",
   },
   {
@@ -1193,43 +1193,59 @@ export const PROJECTS = [
   },
   {
     num: "02",
-    name: "Enterprise AI Risk Console",
-    category: "Demo / PoC · tamper-evident traceability",
-    href: "https://github.com/tshapedconsultant/enterprise-ai-risk",
-    liveHref: "https://enterprise-ai-risk.onrender.com",
-    stack: "FastAPI · YAML profiles · Jira gates · hash-chained audit",
-    summary:
-      "Demo/PoC for vendor risk, controls as code, human gates and evidence. Deterministic triage from validated YAML profiles — missing evidence never reduces residual risk. The local hash chain is tamper-evident, not WORM storage and not a signature of each decision. HMAC-SHA256 covers the Jira webhook body. Rekor and S3 anchors are optional and off by default. EU AI Act, ISO 42001 and NIST mentions are alignment only. This demo does not establish DORA conformity.",
-    outcome:
-      "Executable vendor-governance demo: rules engine, HMAC of the Jira webhook body, and CI evidence packs. Tamper-evident traceability, not immutable storage, and not DORA conformity.",
-  },
-  {
-    num: "03",
     name: "RAG Security Validator",
     category: "RAG / retrieval security",
+    href: "https://github.com/tshapedconsultant/rag-security-validator",
     liveHref: "https://rag-security-validator-demo.onrender.com",
     liveCta: "Open the live demo",
-    stack: "Streamlit · YAML signatures · defensive decode · optional LLM judge",
+    stack: "Apache-2.0 · evals/ · DECISIONS.md · Streamlit",
+    lead: "Offline evals/ harness and DECISIONS.md, Apache-2.0.",
     summary:
-      "A gate for untrusted prompts and documents before indexing or generation. Heuristics always run. Optional LLM judge on residual paraphrases. One layer in a defense-in-depth stack — not a complete prompt-injection product.",
+      "A gate for untrusted prompts and documents before indexing or generation. The offline evals/ harness and DECISIONS.md record the gates and the limits. Heuristics always run. Optional LLM judge on residual paraphrases. One layer in a defense-in-depth stack — not a complete prompt-injection product.",
     outcome:
       "Raises attacker cost on prompt injection and encoded smuggling at the RAG boundary. Detection and containment layer; combine with provenance, least privilege and human approval for high-impact actions.",
   },
   {
-    num: "04",
+    num: "03",
     name: "Enterprise Data Analyst Agent",
     category: "Agentic AI / runtime controls",
     href: "https://github.com/tshapedconsultant/Enterprise-Data-Analyst-Agent",
-    stack: "LangGraph · FastAPI · OpenAI · AST guards",
+    stack: "Apache-2.0 · evals/ · DECISIONS.md · LangGraph",
+    lead: "Offline evals/ harness and DECISIONS.md, Apache-2.0.",
     summary:
-      "Agents plus governance on execution. The graph owns flow; the model proposes; deterministic rules route, retry and constrain read-only SQL.",
+      "Agents plus governance on execution. The offline evals/ harness and DECISIONS.md record the gates. The graph owns flow; the model proposes; deterministic rules route, retry and constrain read-only SQL.",
     video: "/demo-multiagent.mp4",
     poster: "/demo-multiagent-poster.jpg",
     videoCaption: "Demo of the multi-agent analyst: a plain-language question, governed read-only SQL, and a traceable result.",
     outcome: "Accountability and traceability in an agentic reporting system — the Deterministic Cage applied to query execution.",
   },
   {
+    num: "04",
+    name: "Predictive Responsible Maintenance",
+    category: "Industrial reference · evidence pack",
+    href: "https://github.com/tshapedconsultant/Predictive-Responsible-Maintenance",
+    stack: "Apache-2.0 · SHA-256 evidence pack · offline tests",
+    lead: "Apache-2.0 industrial reference with an offline SHA-256 evidence pack.",
+    summary:
+      "Evidence-driven predictive maintenance on a public industrial dataset. scripts/export_evidence_pack.py writes a canonical JSON pack and a SHA-256 sidecar, offline, with no network call. The public repository does not include an evals/ harness or a DECISIONS.md. It is not a live plant deployment.",
+    outcome:
+      "A risk estimate can be checked against a SHA-256 sidecar before anyone treats it as a reason to stop a line. Not a production maintenance system.",
+  },
+  {
     num: "05",
+    name: "Enterprise AI Risk Console",
+    category: "Demo / PoC · tamper-evident traceability",
+    href: "https://github.com/tshapedconsultant/enterprise-ai-risk",
+    liveHref: "https://enterprise-ai-risk.onrender.com",
+    stack: "FastAPI · YAML profiles · Jira gates · hash-chained audit",
+    lead: "The local hash chain shows tampering; it is not WORM storage, and this demo does not establish DORA conformity.",
+    summary:
+      "Demo/PoC for vendor risk, controls as code, human gates and evidence. Deterministic triage from validated YAML profiles — missing evidence never reduces residual risk. The local hash chain is tamper-evident, not WORM storage and not a signature of each decision. HMAC-SHA256 covers the Jira webhook body. Rekor and S3 anchors are optional and off by default. EU AI Act, ISO 42001 and NIST mentions are alignment only. This demo does not establish DORA conformity.",
+    outcome:
+      "The local hash chain shows tampering; it is not WORM storage, and this demo does not establish DORA conformity.",
+  },
+  {
+    num: "06",
     name: "Porto Seguro Compliance Hub",
     category: "Regulated AI / EIPD evidence",
     href: "https://github.com/tshapedconsultant/porto-seguro-compliance-hub",
@@ -1255,7 +1271,7 @@ export const PROJECTS = [
       "Maps EU AI Act Arts. 9–15 and GDPR Art. 35 to executable controls and an EIPD pack. Demo data is anonymized; controller/DPO sign-off is hypothetical. Not an Article 36 prior consultation.",
   },
   {
-    num: "06",
+    num: "07",
     name: "Automated Red Teaming for Safety-Critical AI",
     category: "Azure / CI promotion gates",
     stack: "GARAK · sector severity · forensic evidence · SOC monitor · CI gate",
@@ -1464,7 +1480,7 @@ export const CREDENTIAL_GROUPS = [
       },
       {
         kind: "Implementations",
-        title: "Open reference implementations",
+        title: "Reference implementations",
         detail: "github.com/tshapedconsultant",
         href: "https://github.com/tshapedconsultant?tab=repositories",
       },
