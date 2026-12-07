@@ -99,7 +99,7 @@ const EN: DualKeyCopy = {
     "Identify where your agents can change systems, move money or commit consequential decisions without an independent authorization gate—and define the controls needed before production.",
   primaryCta: "Request an AI Governance Snapshot",
   secondaryCta: "Explore the control architecture",
-  microcopy: `One system · One-week review · ${PRICE_EN}`,
+  microcopy: `One bounded flow · 5 business days · ${PRICE_EN}`,
   priceLine: PRICE_EN,
   ctaProcess: "Submit your system context. We confirm fit and scope before an engagement is agreed.",
   fitTitle: "Where this fits",
@@ -297,7 +297,7 @@ const ES: DualKeyCopy = {
     "Identifica dónde tus agentes pueden cambiar sistemas, mover dinero o ejecutar decisiones de alto impacto sin un control de autorización independiente, y define los controles necesarios antes de producción.",
   primaryCta: "Solicitar AI Governance Snapshot",
   secondaryCta: "Ver la arquitectura de control",
-  microcopy: `Un sistema · Revisión de una semana · ${PRICE_ES}`,
+  microcopy: `Un flujo acotado · 5 días hábiles · ${PRICE_ES}`,
   priceLine: PRICE_ES,
   ctaProcess:
     "Describe tu sistema. Confirmamos el encaje y el alcance antes de acordar el encargo.",

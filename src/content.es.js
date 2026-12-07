@@ -54,7 +54,7 @@ export const HERO = {
   value:
     "Diseño controles técnicos, límites de runtime y evidencia verificable para RAG, copilotos, agentes y workflows de alto impacto.",
   principle: "La gobernanza no se documenta. Se ejecuta. Los modelos probabilísticos requieren gobernanza determinista.",
-  offerLine: "AI Governance Snapshot · Desde €2.495 · 1 semana",
+  offerLine: "AI Governance Snapshot · 2.495 € fijos · 5 días hábiles",
 };
 
 export const PATH_SELECTOR = {
@@ -152,7 +152,7 @@ export const FEATURED_HR_COPILOT = {
       id: "act-2",
       label: "Acto II · Con TGI v1",
       title: "Plano de control determinista alrededor del mismo modelo",
-      text: "Sin cambiar de modelo, la capa TGI v1 intercepta cada paso con 8 controles deterministas: validación de entrada, allowlist de herramientas, autorización por fila, aprobación humana (HITL), DLP de salida y registro verificable.",
+      text: "Sin cambiar de modelo, la capa TGI v1 intercepta cada paso con 8 controles deterministas: clasificación de entrada, allowlist de herramientas, autorización por fila, aprobación humana (HITL), DLP de salida y una traza de decisión con hash SHA-256 a prueba de manipulación. La inyección indirecta de prompt se comprueba también en datos y notas de terceros que recuperan las herramientas, no solo en el prompt de la persona usuaria.",
       tone: "governed",
     },
   ],
@@ -165,8 +165,10 @@ export const FEATURED_HR_COPILOT = {
     "5. Compuerta de aprobación humana (HITL)",
     "6. Prevención de fuga de datos (DLP) en salida",
     "7. Higiene y bloqueo de secretos/credenciales",
-    "8. Traza de decisión estructurada para SIEM y auditoría",
+    "8. Traza de decisión con hash SHA-256 a prueba de manipulación para SIEM y auditoría, con canonicalización Unicode antes del hash",
   ],
+  assurance:
+    "Los ocho controles están mapeados al OWASP LLM Top 10 (2025) y al OWASP Agentic Top 10 (2026), incluidos ASI01–ASI05. La inyección indirecta de prompt es un freno sobre datos y notas de terceros que recuperan las herramientas, no solo sobre el prompt que escribe la persona usuaria.",
   resultClaim: "La demostración no produjo hallazgos sensibles en el conjunto de pruebas utilizado.",
   scopeNote:
     "Resultado acotado exclusivamente al conjunto de pruebas sintéticas de esta demostración. Ningún control elimina todo el riesgo ni sustituye las pruebas en el entorno real del cliente.",
@@ -254,12 +256,12 @@ export const HERO_PROOF_METRICS = [
   {
     metric: "~30 % menos tiempo",
     detail: "Entrega cliente CRM multiagente gobernado (Coco Mind)",
-    href: "#leadership",
+    href: "#case-studies",
   },
   {
-    metric: "Panel de 24 registros",
+    metric: "Revisión de 24 registros",
     detail: "Revisor independiente · Piloto de validación JRS (2026)",
-    href: "#leadership",
+    href: "#case-studies",
   },
   {
     metric: "Mentor y ponente",
@@ -311,7 +313,7 @@ export const LEADERSHIP_MENTORING = {
       org: "JRS AI-Assisted Records Validation Pilot · Panel internacional",
       title: "Revisión de Auditabilidad y Defensibilidad (24 registros)",
       text:
-        "Revisión independiente sobre 24 registros en un panel internacional evaluando si expedientes asistidos por IA pueden reconstruirse, verificarse y defenderse bajo escrutinio de auditoría.",
+        "Revisión independiente de 24 registros sobre si expedientes asistidos por IA pueden reconstruirse y defenderse. El piloto de JRS está en validación y no establece eficacia sobre expedientes reales de una organización. Fue un rol de revisión, no un sistema que yo desplegara.",
     },
     {
       id: "cocomind-delivery",
@@ -359,7 +361,7 @@ export const AUTHORITY_ARCHITECTURE = {
         "Reconocimiento externo, análisis estratégicos de banca y marcos operativos publicados en abierto.",
       items: [
         "Premio al Emprendimiento de la Fundación Repsol (2018)",
-        "Caso de estudio: Estrategia de plataforma e IA de BBVA (análisis independiente)",
+        "Despiece de arquitectura: estrategia de plataforma e IA de BBVA (análisis independiente)",
         "Responsible AI Framework para selección de talento y emparejamiento CV-puesto",
         "Whitepaper: Los modelos probabilísticos requieren gobernanza determinista",
       ],
@@ -371,7 +373,7 @@ export const AUTHORITY_ARCHITECTURE = {
         "Servicios acotados, con entregables técnicos claros y orientación transparente de alcance y precio.",
       items: [
         "AI Runtime Risk Check — Diagnóstico preliminar en 90 segundos (gratuito)",
-        "AI Governance Snapshot — Revisión técnica acotada en 1 semana (Desde €2.495)",
+        "AI Governance Snapshot — un flujo acotado, precio fijo, 5 días hábiles (€2.495)",
         "Blueprint & Runtime Assurance — Arquitectura e implementación de controles (Desde €6.500 / según alcance)",
       ],
     },
@@ -391,9 +393,9 @@ export const HERO_FOR = {
 export const CTA = {
   primary: "Comprobar el riesgo de mi sistema",
   secondary: "Ver la demo técnica",
-  persistentPrimary: "Comprobar mi riesgo",
+  persistentPrimary: "Comprobar el riesgo del sistema",
   persistentSecondary: "Solicitar diagnóstico",
-  note: "Para un sistema RAG, copiloto, agente o workflow de alto impacto · Alcance y precio confirmados tras una llamada de 30 minutos.",
+  note: "2.495 € fijos para un flujo RAG o de agente acotado, con entrega en 5 días hábiles. La llamada de 30 minutos confirma el encaje, o dimensiona un sistema multiagente complejo.",
 };
 
 export const DIAGNOSTIC_FORM = {
@@ -449,7 +451,7 @@ export const DIAGNOSTIC_FORM = {
   ],
   intentLabel: "Servicio o taller de interés",
   intents: [
-    { value: "snapshot", label: "AI Governance Snapshot (Desde €2.495)" },
+    { value: "snapshot", label: "AI Governance Snapshot (€2.495)" },
     { value: "mentoring", label: "Mentoría Técnica y Advisory Ejecutivo (Desde €950)" },
     { value: "workshop", label: "Workshop In-Company «Del PDF Legal al Código» (€1.200–€1.800)" },
     { value: "hackathon", label: "Hackathon de Auditoría Conjunta — 1 jornada (€2.500–€3.000)" },
@@ -536,11 +538,65 @@ export const HYBRID_ARTICLE = {
 };
 
 export const CASE_STUDIES = {
-  lede: "Dos lecturas para CTOs y líderes de Riesgo: cómo se asienta la gobernanza en un banco en producción, y cómo un modelo de selección se mantiene justo desde la norma hasta la reclamación.",
+  lede: "Una entrega con cliente y una revisión independiente de aseguramiento. Los despieces de arquitectura de abajo no son encargos de producción.",
   items: [
     {
+      id: "coco-mind",
+      kicker: "Entrega a cliente",
+      client: "Coco Mind",
+      sector: "Consultora boutique · CRM",
+      title: "Flujo multiagente gobernado",
+      role: "Diseño y despliegue · Andrés Lage Freire",
+      problem:
+        "La preparación de leads y la redacción del outreach eran lentas, y un flujo CRM multiagente no puede salir a producción solo con un system prompt.",
+      approach: [
+        "Diseñé y desplegué un flujo multiagente para cualificar leads y redactar el outreach.",
+        "Limité las herramientas con una allowlist, guardrails y DLP de salida.",
+        "Alineé esos controles con el EU AI Act, el RGPD y OWASP.",
+      ],
+      outcomes: [
+        "Cerca de un 30 % menos de tiempo de preparación y borrador que el proceso previo.",
+        "Las llamadas a herramientas quedan en una allowlist, con guardrails y DLP en la salida.",
+      ],
+      governance:
+        "La ganancia de velocidad vive dentro de un plano de control: los agentes no eligen sus propias herramientas, y la salida sensible se comprueba antes de salir del flujo.",
+      note: "Entrega con cliente nombrado. El ~30 % compara el tiempo de preparación y borrador con el proceso previo de este encargo. No es un referente para cualquier CRM.",
+      scanProblem: "Un flujo CRM multiagente necesitaba velocidad sin una superficie de herramientas abierta.",
+      scanResult: "Cerca de un 30 % menos de tiempo de preparación y borrador, con allowlists, guardrails y DLP.",
+    },
+    {
+      id: "jrs-pilot",
+      kicker: "Revisión independiente · 2026",
+      client: "JRS",
+      sector: "Expedientes asistidos por IA",
+      title: "Piloto de validación de 24 registros",
+      role: "Revisor independiente · no es el dueño del sistema",
+      problem:
+        "¿Puede un expediente asistido por IA reconstruirse y defenderse por alguien que no estuvo en la decisión original?",
+      approach: [
+        "Participé como revisor independiente en el JRS AI-Assisted Records Validation Pilot de Phillip Wikes, en un panel internacional.",
+        "Completé la revisión de los 24 registros sobre si esos expedientes pueden reconstruirse y defenderse.",
+      ],
+      outcomes: [
+        "Revisión independiente de 24 registros completada.",
+        "La revisión pone a prueba la reconstruibilidad y la defensibilidad. No es un despliegue en producción.",
+      ],
+      governance:
+        "JRS afirma que el piloto está en validación y no establece eficacia sobre expedientes reales de una organización.",
+      note: "Evidencia de revisión de aseguramiento. Andrés no diseñó ni desplegó el sistema revisado. La participación fue como revisor independiente, a título personal, en un piloto que sigue en validación.",
+      scanProblem: "Si un expediente asistido por IA puede reconstruirse y defenderse por un revisor independiente.",
+      scanResult: "Revisión de 24 registros completada. Fase de validación: no es un sistema de producción con nombre.",
+      link: "https://www.jrsstandard.com/ai-governance-record.html",
+      linkLabel: "Registro de gobernanza de IA de JRS",
+    },
+  ],
+  teardownsTitle: "Despieces de arquitectura y planos operativos",
+  teardownsLede:
+    "Un análisis independiente y un diseño operativo. Ninguno es un sistema desplegado para un cliente con nombre.",
+  teardowns: [
+    {
       id: "bbva-platform-ai",
-      kicker: "Caso · 2025",
+      kicker: "Despiece de arquitectura · 2025",
       client: "BBVA",
       sector: "Banca global",
       title: "Estrategia de plataforma e IA",
@@ -568,7 +624,7 @@ export const CASE_STUDIES = {
     },
     {
       id: "resume-job-matching",
-      kicker: "Marco · 2026",
+      kicker: "Plano operativo · 2026",
       client: "Currículum y puesto",
       sector: "Selección de talento",
       title: "Marco de IA responsable",
@@ -610,7 +666,7 @@ export const SOCIAL_PROOF = [
   },
   {
     id: "bbva-case",
-    text: "Caso: estrategia de plataforma e IA de BBVA",
+    text: "Despiece de arquitectura: estrategia de plataforma e IA de BBVA",
     href: CASE_STUDY_PDF,
     download: true,
   },
@@ -784,7 +840,7 @@ export const SERVICE_LADDER = {
   kicker: "Servicios y precios orientativos",
   title: "Tres pasos claros: diagnosticar, evaluar e implementar",
   lead: "Empieza comprobando el riesgo en 90 segundos, solicita una revisión técnica acotada de una semana o diseña el plano de control para producción. El trabajo convierte AI runtime risk en gobernanza de IA en tiempo de ejecución mediante controles de acceso, autoridad y evidencia.",
-  expand: "Alcance y precio confirmados tras una llamada de 30 minutos. Ningún servicio constituye asesoramiento jurídico ni certificación.",
+  expand: "2.495 € es el precio fijo de un flujo RAG o de agente acotado, con entrega en 5 días hábiles. La llamada de 30 minutos confirma el encaje, o dimensiona un sistema multiagente complejo. Ningún servicio constituye asesoramiento jurídico ni certificación.",
   problem: "Problema",
   outcome: "Resultado",
   deliverables: "Alcance e incluye",
@@ -817,15 +873,15 @@ export const SERVICE_LADDER = {
       intent: "snapshot",
       stage: "Paso 2 · Evaluar",
       name: "AI Governance Snapshot",
-      price: "Desde €2.495",
+      price: "€2.495",
       description:
-        "Revisión acotada de un sistema, arquitectura, controles, riesgos y acciones prioritarias. La revisión pregunta qué flujo o decisión cambia, quién tiene la autoridad y quién la recibe, adónde se desplaza la revisión, quién mantiene las políticas y las herramientas, qué ocurre si esa persona no está y qué evidencia existe ya. Un rediseño organizativo completo es un encargo posterior.",
+        "Precio fijo para un flujo RAG o de agente acotado, con entrega en 5 días hábiles. La revisión pregunta qué flujo o decisión cambia, quién tiene la autoridad y quién la recibe, adónde se desplaza la revisión, quién mantiene las políticas y las herramientas, qué ocurre si esa persona no está y qué evidencia existe ya. Un rediseño organizativo completo es un encargo posterior.",
       problem:
         "Un sistema de IA está en piloto o producción y necesitas saber exactamente dónde están los gaps técnicos y qué priorizar.",
       outcome:
-        "Mapa claro de brechas de acceso, autoridad y evidencia con de 3 a 5 acciones técnicas priorizadas en una semana.",
+        "Mapa claro de brechas de acceso, autoridad y evidencia con de 3 a 5 acciones técnicas priorizadas, en 5 días hábiles.",
       deliverables: [
-        "Alcance: una organización y un sistema o caso de uso de IA (entrega en 1 semana)",
+        "Alcance: una organización y un flujo RAG o de agente acotado (5 días hábiles)",
         "Revisión de arquitectura, herramientas, flujos de datos y registros actuales",
         "Memo ejecutivo, matriz breve de riesgos y sesión de devolución",
         "La metodología cubre el cambio de flujo, la autoridad de decisión, la capacidad de revisión, la propiedad de las políticas, la ausencia del responsable y la evidencia existente. No es un rediseño organizativo completo.",
@@ -988,12 +1044,12 @@ export const DIAGNOSTIC = {
       id: "snapshot",
       intent: "snapshot",
       step: "Paso 1 · Evaluar",
-      kind: "Entrega en 1 semana",
+      kind: "5 días hábiles",
       name: "AI Governance Snapshot",
-      price: "Desde €2.495",
+      price: "€2.495",
       vat: "+ impuestos aplicables",
       subtitle:
-        "Revisión técnica acotada de un sistema de IA, su arquitectura, herramientas, datos, riesgos en runtime y acciones prioritarias.",
+        "Precio fijo para un flujo RAG o de agente acotado: arquitectura, herramientas, datos, riesgos en runtime y acciones prioritarias, en 5 días hábiles.",
       includes: [
         "Sesión inicial y revisión de arquitectura/documentación.",
         "Hasta dos entrevistas con ingeniería, producto o riesgo.",
@@ -1003,9 +1059,8 @@ export const DIAGNOSTIC = {
         "La revisión cubre el cambio de flujo o de decisión, quién tiene la autoridad, adónde se desplaza la revisión, quién mantiene políticas y herramientas, qué ocurre si esa persona no está y qué evidencia existe.",
       ],
       limits: [
-        "Acotado a una organización y un sistema o caso de uso.",
-        "Un rediseño organizativo completo es un encargo posterior.",
-        "No incluye implementación en código.",
+        "Acotado a una organización y un flujo RAG o de agente.",
+        "Un rediseño organizativo completo, o un segundo flujo, es un encargo posterior.",
         "No es asesoramiento jurídico ni certificación.",
       ],
       for: "Equipos que quieren pasar del resultado preliminar del Risk Check a un mapa técnico de gaps para su sistema.",
@@ -1060,7 +1115,7 @@ export const DIAGNOSTIC = {
     },
   ],
   priceNote:
-    "Alcance y precio confirmados tras una llamada de 30 minutos. Los importes indicados son orientativos para un sistema acotado.",
+    "2.495 € es el precio fijo de un flujo RAG o de agente acotado, con entrega en 5 días hábiles. La llamada de 30 minutos confirma el encaje, o dimensiona un sistema multiagente complejo. Los encargos posteriores se dimensionan aparte.",
   bandsLabel: "Jerarquía de servicios y orientación de precios",
   hierarchyTitle: "Recorrido ordenado de menor a mayor alcance",
   hierarchySteps: [
@@ -1074,8 +1129,8 @@ export const DIAGNOSTIC = {
     {
       rank: "2",
       name: "AI Governance Snapshot",
-      tag: "Desde €2.495 · 1 semana",
-      desc: "Revisión técnica acotada de arquitectura, riesgos en runtime y 3–5 controles prioritarios.",
+      tag: "2.495 € fijos · 5 días hábiles",
+      desc: "Precio fijo para un flujo RAG o de agente acotado: arquitectura, riesgos en runtime y 3–5 controles prioritarios, en 5 días hábiles.",
       target: "services",
     },
     {
@@ -1391,7 +1446,7 @@ export const CREDENTIAL_GROUPS = [
         href: EXECUTIVE_BRIEF_PDF,
       },
       {
-        kind: "Caso",
+        kind: "Despiece",
         title: "BBVA: estrategia de plataforma e IA",
         detail: "Análisis estratégico independiente de Andrés Lage Freire; no está redactado ni avalado por BBVA · 2025",
         href: "#case-studies",

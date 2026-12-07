@@ -479,15 +479,15 @@ describe("Routes, SEO Metadata & Bilingual Content Parity", () => {
     );
     assert.equal(contentEs.CTA.primary, "Comprobar el riesgo de mi sistema");
     assert.equal(contentEs.CTA.secondary, "Ver la demo técnica");
-    assert.equal(contentEs.CTA.persistentPrimary, "Comprobar mi riesgo");
+    assert.equal(contentEs.CTA.persistentPrimary, "Comprobar el riesgo del sistema");
     assert.equal(contentEs.CTA.persistentSecondary, "Solicitar diagnóstico");
     assert.equal(
       contentEs.HERO.offerLine,
-      "AI Governance Snapshot · Desde €2.495 · 1 semana"
+      "AI Governance Snapshot · 2.495 € fijos · 5 días hábiles"
     );
     assert.equal(
       contentEn.HERO.offerLine,
-      "AI Governance Snapshot · From €2,495 · 1 week"
+      "AI Governance Snapshot · €2,495 fixed · 5 business days"
     );
     assert.equal(
       contentEs.PAIN_SECTION.title,
@@ -601,7 +601,7 @@ describe("Routes, SEO Metadata & Bilingual Content Parity", () => {
     const requiredEsPhrases = [
       "AI Runtime Risk Check",
       "Comprobar el riesgo de mi sistema",
-      "Comprobar mi riesgo",
+      "Comprobar el riesgo del sistema",
       "Del PDF Legal al Código",
       "HR Copilot",
       "La demostración no produjo hallazgos sensibles en el conjunto de pruebas utilizado.",
@@ -625,7 +625,7 @@ describe("Routes, SEO Metadata & Bilingual Content Parity", () => {
     const requiredEnPhrases = [
       "AI Runtime Risk Check",
       "Check my system's risk",
-      "Check my risk",
+      "Check System Risk",
       "From Legal PDF to Code",
       "HR Copilot",
       "The demonstration produced no sensitive findings across the test suite used.",

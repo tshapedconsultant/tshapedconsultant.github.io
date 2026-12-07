@@ -615,9 +615,14 @@ a:hover {
 
 .section-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: var(--space-4);
   margin-bottom: var(--space-5);
+}
+
+.section-head h2 {
+  flex: 1 1 16rem;
 }
 
 .num {
@@ -2125,6 +2130,22 @@ a:hover {
 .engagement-lines span {
   color: var(--slate-700);
   font-size: 0.95rem;
+}
+
+.project-featured-row {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.project-featured-row a {
+  color: var(--navy-900);
+}
+
+.case-group-title {
+  margin: 2rem 0 0.5rem;
+  font-size: 1.15rem;
+  color: var(--navy-900);
 }
 
 .project-grid {

@@ -37,8 +37,8 @@ test("both catalogues publish a Snapshot price and a Blueprint amount", () => {
   }
   const en = dualKeyCopy("en");
   const es = dualKeyCopy("es");
-  assert.match(en.microcopy, /From €2,495/);
-  assert.match(es.microcopy, /Desde €2\.495/);
+  assert.match(en.microcopy, /€2,495/);
+  assert.match(es.microcopy, /€2\.495/);
   assert.match(en.offerNext, /from €6,500/);
   assert.match(es.offerNext, /desde €6\.500/);
   assert.match(en.trust.join(" "), /Approval timestamps are supplied as RFC3339 strings/);

@@ -50,7 +50,7 @@ export const HERO = {
   value:
     "I design technical controls, runtime limits and verifiable evidence for RAG, copilots, agents and high-impact workflows.",
   principle: "Governance is not documented. It is executed. Probabilistic models require deterministic governance.",
-  offerLine: "AI Governance Snapshot · From €2,495 · 1 week",
+  offerLine: "AI Governance Snapshot · €2,495 fixed · 5 business days",
 };
 
 export const PATH_SELECTOR = {
@@ -148,7 +148,7 @@ export const FEATURED_HR_COPILOT = {
       id: "act-2",
       label: "Act II · With TGI v1",
       title: "Deterministic control plane wrapping the exact same model",
-      text: "Without changing the model, the TGI v1 layer intercepts every step with 8 deterministic controls: input classification, tool allowlist, row-level authorisation, human approval (HITL), output DLP and SIEM-ready logging.",
+      text: "Without changing the model, the TGI v1 layer intercepts every step with 8 deterministic controls: input classification, tool allowlist, row-level authorisation, human approval (HITL), output DLP and a SHA-256 tamper-evident decision trace. Indirect prompt injection is checked on third-party data and notes that tools retrieve, not only on the user prompt.",
       tone: "governed",
     },
   ],
@@ -161,8 +161,10 @@ export const FEATURED_HR_COPILOT = {
     "5. Human-in-the-loop (HITL) approval gate",
     "6. Output Data Loss Prevention (DLP)",
     "7. Secret & credential hygiene blocking",
-    "8. Structured decision trace for SIEM & audit",
+    "8. SHA-256 tamper-evident decision trace for SIEM and audit, with Unicode canonicalization before the hash",
   ],
+  assurance:
+    "The eight controls are mapped to the OWASP LLM Top 10 (2025) and the OWASP Agentic Top 10 (2026), including ASI01–ASI05. Indirect prompt injection is treated as a brake on data and notes retrieved by tools, not only on the prompt the user typed.",
   resultClaim: "The demonstration produced no sensitive findings across the test suite used.",
   scopeNote:
     "Outcome strictly bounded to the synthetic test suite of this demonstration. No control eliminates all risk or replaces testing in the client's production environment.",
@@ -170,7 +172,7 @@ export const FEATURED_HR_COPILOT = {
   poster: "/agent-fail-version-1-poster.jpg",
   captions: "/agent-fail-version-1.es.vtt",
   videoCaption:
-    "Two-act walkthrough (Spanish audio, subtitles included): Act I (ungoverned) versus Act II (with the 8 deterministic controls of TGI v1).",
+    "The recording is narrated in Spanish, with Spanish subtitles. Both acts are written in English above the player: ungoverned (Act I) and the eight TGI v1 controls (Act II).",
   videoCta: "Watch demonstration video",
   docsCta: "View technical documentation & mapping",
   docsHref: "/governance/eu-ai-act-mapping",
@@ -250,12 +252,12 @@ export const HERO_PROOF_METRICS = [
   {
     metric: "~30% faster workflow",
     detail: "Governed multi-agent CRM delivery (Coco Mind)",
-    href: "#leadership",
+    href: "#case-studies",
   },
   {
-    metric: "24-record audit panel",
-    detail: "Independent Reviewer · JRS Validation Pilot (2026)",
-    href: "#leadership",
+    metric: "24-record review",
+    detail: "Independent reviewer · JRS validation pilot (2026)",
+    href: "#case-studies",
   },
   {
     metric: "Mentor & Speaker",
@@ -307,7 +309,7 @@ export const LEADERSHIP_MENTORING = {
       org: "JRS AI-Assisted Records Validation Pilot · International Panel",
       title: "24-Record Auditability & Defensibility Review",
       text:
-        "Completed a 24-record independent assurance review evaluating whether AI-assisted records can be reconstructed, verified and defended under formal audit scrutiny.",
+        "Completed a 24-record independent review of whether AI-assisted records can be reconstructed and defended. The JRS pilot is in validation and does not establish effectiveness on live organisational records. This was a review role, not a system I deployed.",
     },
     {
       id: "cocomind-delivery",
@@ -355,7 +357,7 @@ export const AUTHORITY_ARCHITECTURE = {
         "External recognition, banking platform strategy analysis and open operational frameworks.",
       items: [
         "Repsol Foundation Entrepreneurship Award (2018)",
-        "Case study: BBVA platform and AI strategy (independent analysis)",
+        "Architecture teardown: BBVA platform and AI strategy (independent analysis)",
         "Responsible AI Framework for resume–job matching",
         "Whitepaper: Probabilistic Models Require Deterministic Governance",
       ],
@@ -367,7 +369,7 @@ export const AUTHORITY_ARCHITECTURE = {
         "Bounded engagements with clear technical deliverables and transparent pricing guidance.",
       items: [
         "AI Runtime Risk Check — 90-second preliminary check (free)",
-        "AI Governance Snapshot — 1-week bounded technical review (From €2,495)",
+        "AI Governance Snapshot — one bounded flow, fixed price, 5 business days (€2,495)",
         "Blueprint & Runtime Assurance — Control design and implementation (From €6,500 / scoped)",
       ],
     },
@@ -387,9 +389,9 @@ export const HERO_FOR = {
 export const CTA = {
   primary: "Check my system's risk",
   secondary: "Watch the technical demo",
-  persistentPrimary: "Check my risk",
+  persistentPrimary: "Check System Risk",
   persistentSecondary: "Request diagnostic",
-  note: "For a high-impact RAG system, copilot, agent or workflow · Scope and pricing confirmed after a 30-minute call.",
+  note: "€2,495 fixed for one bounded RAG or agent flow, delivered in 5 business days. A 30-minute call confirms fit, or sizes a complex multi-agent system.",
 };
 
 export const DIAGNOSTIC_FORM = {
@@ -444,7 +446,7 @@ export const DIAGNOSTIC_FORM = {
   ],
   intentLabel: "Service or workshop of interest",
   intents: [
-    { value: "snapshot", label: "AI Governance Snapshot (From €2,495)" },
+    { value: "snapshot", label: "AI Governance Snapshot (€2,495)" },
     { value: "mentoring", label: "Executive Advisory & Technical Mentoring (From €950)" },
     { value: "workshop", label: "In-Company Workshop 'From Legal PDF to Code' (€1,200–€1,800)" },
     { value: "hackathon", label: "Joint Audit Hackathon — 1 day (€2,500–€3,000)" },
@@ -531,11 +533,65 @@ export const HYBRID_ARTICLE = {
 };
 
 export const CASE_STUDIES = {
-  lede: "Two operating views for CTOs and Risk leaders: how governance sits inside a production bank, and how a hiring model is kept fair from the rulebook to the appeal.",
+  lede: "One named client delivery and one independent assurance review. The architecture teardowns below are not production engagements.",
   items: [
     {
+      id: "coco-mind",
+      kicker: "Client delivery",
+      client: "Coco Mind",
+      sector: "Boutique consultancy · CRM",
+      title: "Governed multi-agent workflow",
+      role: "Design and deployment · Andrés Lage Freire",
+      problem:
+        "Lead preparation and outreach drafting were slow, and a multi-agent CRM workflow could not go live on a system prompt alone.",
+      approach: [
+        "Built and deployed a multi-agent workflow for lead qualification and outreach drafting.",
+        "Bound tool use with an allowlist, guardrails and output DLP.",
+        "Mapped those controls to the EU AI Act, GDPR and OWASP.",
+      ],
+      outcomes: [
+        "About 30% less preparation and drafting time than the prior process.",
+        "Tool calls restricted to an allowlist, with guardrails and DLP on the output.",
+      ],
+      governance:
+        "The speed gain sits inside a control plane: the agents do not choose their own tools, and sensitive output is checked before it leaves the workflow.",
+      note: "Named client delivery. The ~30% figure compares preparation and drafting time with the prior process on this engagement. It is not a benchmark for every CRM.",
+      scanProblem: "A multi-agent CRM workflow needed speed without an open tool surface.",
+      scanResult: "About 30% less preparation and drafting time, with tool allowlists, guardrails and DLP.",
+    },
+    {
+      id: "jrs-pilot",
+      kicker: "Independent review · 2026",
+      client: "JRS",
+      sector: "AI-assisted records",
+      title: "24-record validation pilot",
+      role: "Independent reviewer · not the system owner",
+      problem:
+        "Can an AI-assisted record be reconstructed and defended by someone who was not in the original decision?",
+      approach: [
+        "Joined Phillip Wikes’s JRS AI-Assisted Records Validation Pilot as an independent reviewer on an international panel.",
+        "Completed the full 24-record review of whether those records can be reconstructed and defended.",
+      ],
+      outcomes: [
+        "Full 24-record independent review completed.",
+        "The review tests reconstructability and defensibility. It is not a production deployment.",
+      ],
+      governance:
+        "JRS states that the pilot is in validation and does not establish effectiveness on live organisational records.",
+      note: "Assurance-review evidence. Andrés did not design or deploy the system under review. Participation was as an independent reviewer, in a personal capacity, on a pilot that is still in validation.",
+      scanProblem: "Whether an AI-assisted record can be reconstructed and defended by an independent reviewer.",
+      scanResult: "24-record review completed. Validation phase — not a named production system.",
+      link: "https://www.jrsstandard.com/ai-governance-record.html",
+      linkLabel: "JRS AI governance record",
+    },
+  ],
+  teardownsTitle: "Architecture Teardowns & Operating Blueprints",
+  teardownsLede:
+    "Independent analysis and an operating design. Neither is a system deployed for a named client.",
+  teardowns: [
+    {
       id: "bbva-platform-ai",
-      kicker: "Case study · 2025",
+      kicker: "Architecture teardown · 2025",
       client: "BBVA",
       sector: "Global banking",
       title: "Platform and AI strategy",
@@ -563,7 +619,7 @@ export const CASE_STUDIES = {
     },
     {
       id: "resume-job-matching",
-      kicker: "Framework · 2026",
+      kicker: "Operating blueprint · 2026",
       client: "Resume–job matching",
       sector: "Talent acquisition",
       title: "Responsible AI framework",
@@ -605,7 +661,7 @@ export const SOCIAL_PROOF = [
   },
   {
     id: "bbva-case",
-    text: "Case study: BBVA platform and AI strategy",
+    text: "Architecture teardown: BBVA platform and AI strategy",
     href: CASE_STUDY_PDF,
     download: true,
   },
@@ -779,7 +835,7 @@ export const SERVICE_LADDER = {
   kicker: "Services & pricing guidance",
   title: "Three clear steps: diagnose, assess and implement",
   lead: "Start by checking your AI runtime risk in 90 seconds, request a bounded one-week technical review, or design the control plane for production.",
-  expand: "Scope and pricing confirmed after a 30-minute call. None of these services constitute legal advice or formal certification.",
+  expand: "€2,495 is fixed for one bounded RAG or agent flow, delivered in 5 business days. A 30-minute call confirms fit, or sizes a complex multi-agent system. None of these services constitute legal advice or formal certification.",
   problem: "Problem",
   outcome: "Outcome",
   deliverables: "Scope & deliverables",
@@ -812,15 +868,15 @@ export const SERVICE_LADDER = {
       intent: "snapshot",
       stage: "Step 2 · Assess",
       name: "AI Governance Snapshot",
-      price: "From €2,495",
+      price: "€2,495",
       description:
-        "Bounded review of one system, architecture, controls, risks and priority actions. The review asks which workflow or decision changes, who holds authority and who receives it, where review moves, who maintains the policies and tools, what happens if that person is unavailable, and what evidence already exists. A full organisational redesign is a later engagement.",
+        "Fixed price for one bounded RAG or agent flow, delivered in 5 business days. The review asks which workflow or decision changes, who holds authority and who receives it, where review moves, who maintains the policies and tools, what happens if that person is unavailable, and what evidence already exists. A full organisational redesign is a later engagement.",
       problem:
         "An AI system is in pilot or production and you need to know exactly where the technical gaps sit and what to prioritise.",
       outcome:
-        "Clear map of access, authority and evidence gaps with 3 to 5 prioritised technical actions delivered in one week.",
+        "Clear map of access, authority and evidence gaps with 3 to 5 prioritised technical actions, delivered in 5 business days.",
       deliverables: [
-        "Scope: one organisation and one AI system or use case (1-week delivery)",
+        "Scope: one organisation and one bounded RAG or agent flow (5 business days)",
         "Review of architecture, connected tools, data flows and current logging",
         "Executive memo, short risk matrix and technical readout session",
         "Methodology covers workflow change, decision rights, review capacity, policy ownership, absence of the owner, and existing evidence. Not a full organisational redesign.",
@@ -977,12 +1033,12 @@ export const DIAGNOSTIC = {
       id: "snapshot",
       intent: "snapshot",
       step: "Step 1 · Assess",
-      kind: "1-week delivery",
+      kind: "5 business days",
       name: "AI Governance Snapshot",
-      price: "From €2,495",
+      price: "€2,495",
       vat: "+ applicable taxes",
       subtitle:
-        "Bounded technical review of one AI system, its architecture, tools, data flows, runtime risks and priority actions.",
+        "Fixed price for one bounded RAG or agent flow: architecture, tools, data flows, runtime risks and priority actions, delivered in 5 business days.",
       includes: [
         "Initial kick-off and architecture/documentation review.",
         "Up to two interviews with engineering, product or risk.",
@@ -992,9 +1048,8 @@ export const DIAGNOSTIC = {
         "The review covers workflow or decision change, who holds authority, where review moves, who maintains policies and tools, what happens if that person is unavailable, and what evidence exists.",
       ],
       limits: [
-        "Bounded to one organisation and one system or use case.",
-        "A full organisational redesign is a later engagement.",
-        "Does not include code implementation.",
+        "Bounded to one organisation and one RAG or agent flow.",
+        "A full organisational redesign, or a second flow, is a later engagement.",
         "Not legal advice or certification.",
       ],
       for: "Teams moving from the preliminary Risk Check result to a concrete technical gap map.",
@@ -1049,7 +1104,7 @@ export const DIAGNOSTIC = {
     },
   ],
   priceNote:
-    "Scope and pricing confirmed after a 30-minute call. Listed prices are indicative for a single bounded system.",
+    "€2,495 is fixed for one bounded RAG or agent flow, delivered in 5 business days. A 30-minute call confirms fit, or sizes a complex multi-agent system. Later engagements are scoped separately.",
   bandsLabel: "Service hierarchy and pricing guidance",
   hierarchyTitle: "Ordered progression from low-friction entry to runtime implementation",
   hierarchySteps: [
@@ -1063,8 +1118,8 @@ export const DIAGNOSTIC = {
     {
       rank: "2",
       name: "AI Governance Snapshot",
-      tag: "From €2,495 · 1 week",
-      desc: "Bounded technical review of architecture, runtime risks and 3–5 priority controls.",
+      tag: "€2,495 fixed · 5 business days",
+      desc: "Fixed price for one bounded RAG or agent flow: architecture, runtime risks and 3–5 priority controls, in 5 business days.",
       target: "services",
     },
     {
@@ -1374,7 +1429,7 @@ export const CREDENTIAL_GROUPS = [
         href: EXECUTIVE_BRIEF_PDF,
       },
       {
-        kind: "Case study",
+        kind: "Teardown",
         title: "BBVA: Platform and AI Strategy",
         detail: "Independent strategic analysis by Andrés Lage Freire; not authored or endorsed by BBVA · 2025",
         href: "#case-studies",

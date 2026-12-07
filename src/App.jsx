@@ -268,11 +268,12 @@ export default function App() {
     { id: "services", label: t.nav.services },
     { id: "hr-copilot-case", label: t.nav.demos },
     { id: "case-studies", label: t.nav.caseStudies },
-    { id: "about", label: t.nav.about },
+  ];
+  const navPages = [
+    { to: localizedPath(EU_AI_ACT_MAPPING_PATH), label: t.nav.euDgom, view: "mapping" },
+    { to: localizedPath(WHITEPAPER_PATH), label: t.nav.whitepaper, view: "whitepaper" },
   ];
   const resourceNav = [
-    { to: localizedPath(EU_AI_ACT_MAPPING_PATH), label: t.nav.euAiAct, view: "mapping" },
-    { to: localizedPath(WHITEPAPER_PATH), label: t.nav.whitepaper, view: "whitepaper" },
     { to: localizedPath(DUAL_KEY_PATH), label: t.nav.dualKey, view: "dualkey" },
     { to: localizedPath(DEDALO_PATH), label: t.nav.dedalo, view: "dedalo" },
     { id: "projects", label: t.nav.projects },
@@ -540,7 +541,8 @@ export default function App() {
     );
   }
 
-  const openStudy = CASE_STUDIES.items.find((item) => item.id === caseOpen) ?? null;
+  const openStudy =
+    [...CASE_STUDIES.items, ...(CASE_STUDIES.teardowns || [])].find((item) => item.id === caseOpen) ?? null;
 
   return (
     <div className={view === "home" ? "site" : "site site-paper"}>
@@ -608,38 +610,7 @@ export default function App() {
                 {item.label}
               </a>
             ))}
-            <div className="more-wrap" ref={moreWrapRef}>
-              <button
-                className="more-toggle"
-                type="button"
-                ref={moreBtnRef}
-                aria-expanded={moreOpen}
-                aria-haspopup="true"
-                aria-controls="more-menu"
-                onClick={() => setMoreOpen((open) => !open)}
-                onKeyDown={(event) => {
-                  if (event.key !== "ArrowDown") return;
-                  event.preventDefault();
-                  setMoreOpen(true);
-                  requestAnimationFrame(() => moreWrapRef.current?.querySelector("a")?.focus());
-                }}
-              >
-                {t.resources}
-              </button>
-              <div id="more-menu" className={moreOpen ? "more-menu open" : "more-menu"} hidden={!moreOpen}>
-                {resourceNav.map((item) => renderResourceLink(item))}
-              </div>
-            </div>
-            <a
-              className="nav-cta"
-              href="#risk-check"
-              onClick={(event) => {
-                event.preventDefault();
-                goToRiskCheck();
-              }}
-            >
-              {CTA.persistentPrimary || t.discuss}
-            </a>
+            {navPages.map((item) => renderResourceLink(item))}
           </div>
           <div className="nav-mobile">
             {navSections.map((item) => (
@@ -656,6 +627,7 @@ export default function App() {
                 {item.label}
               </a>
             ))}
+            {navPages.map((item) => renderResourceLink(item))}
             <p className="nav-group-label">{t.resources}</p>
             {resourceNav.map((item) => renderResourceLink(item))}
             <div className="nav-secondary">{identityLinks}</div>
@@ -829,6 +801,7 @@ export default function App() {
 <section id="why" className="region region-light region-mid">
               <div className="region-inner">
                 <div className="section-head">
+                  <p className="num">01</p>
                   <h2>{PAIN_SECTION ? PAIN_SECTION.title : t.why.title}</h2>
                 </div>
                 <p className="why-lead">{PAIN_SECTION ? PAIN_SECTION.lead || PAIN_SECTION.text : t.why.lead}</p>
@@ -926,6 +899,7 @@ export default function App() {
             >
               <div className="region-inner">
                 <div className="section-head">
+                  <p className="num">02</p>
                   <p className="eyebrow">{t.about.combo}</p>
                   <h2 id="why-tshaped-title">{ABOUT_WHY.title}</h2>
                 </div>
@@ -951,6 +925,7 @@ export default function App() {
                 <div className="region-inner">
                   <div className="section-head">
                     <div>
+                      <p className="num">03</p>
                       <p className="eyebrow">{FEATURED_HR_COPILOT.kicker}</p>
                       <h2>{FEATURED_HR_COPILOT.title}</h2>
                     </div>
@@ -991,6 +966,9 @@ export default function App() {
                       ))}
                     </ol>
                   </details>
+                  {FEATURED_HR_COPILOT.assurance ? (
+                    <p className="section-lede">{FEATURED_HR_COPILOT.assurance}</p>
+                  ) : null}
 
                   <div className="hr-copilot-showcase">
                     <div className="hr-controls-panel">
@@ -1041,6 +1019,7 @@ export default function App() {
             <section id="case-studies" className="region region-light region-mist region-mid">
               <div className="region-inner">
                 <div className="section-head">
+                  <p className="num">04</p>
                   <h2>{t.cases.title}</h2>
                 </div>
                 <p className="section-lede">{CASE_STUDIES.lede}</p>
@@ -1065,6 +1044,33 @@ export default function App() {
                     </article>
                   ))}
                 </div>
+                {CASE_STUDIES.teardowns?.length ? (
+                  <>
+                    <h3 className="case-group-title">{CASE_STUDIES.teardownsTitle}</h3>
+                    <p className="section-lede">{CASE_STUDIES.teardownsLede}</p>
+                    <div className="case-grid">
+                      {CASE_STUDIES.teardowns.map((study) => (
+                        <article className="case-scan" key={study.id}>
+                          <p className="case-kicker">{study.kicker}</p>
+                          <h3>
+                            {study.client} · {study.title}
+                          </h3>
+                          <p>
+                            <span className="callout-label">{t.cases.problem}</span>
+                            {study.scanProblem}
+                          </p>
+                          <p>
+                            <span className="callout-label">{t.cases.outcomes}</span>
+                            {study.scanResult}
+                          </p>
+                          <button type="button" className="btn btn-ghost" onClick={() => setCaseOpen(study.id)}>
+                            {t.cases.more}
+                          </button>
+                        </article>
+                      ))}
+                    </div>
+                  </>
+                ) : null}
                 <dialog
                   className="case-dialog"
                   ref={caseDialogRef}
@@ -1107,9 +1113,17 @@ export default function App() {
                         <p>{openStudy.governance}</p>
                       </aside>
                       <p className="case-note">{openStudy.note}</p>
-                      <a className="btn btn-solid" href={openStudy.pdf} download>
-                        {openStudy.downloadLabel || t.cases.download}
-                      </a>
+                      {openStudy.pdf ? (
+                        <a className="btn btn-solid" href={openStudy.pdf} download>
+                          {openStudy.downloadLabel || t.cases.download}
+                        </a>
+                      ) : null}
+                      {openStudy.link ? (
+                        <a className="btn btn-ghost" href={openStudy.link} target="_blank" rel="noopener noreferrer">
+                          {openStudy.linkLabel}
+                          <span className="visually-hidden">{t.opensNewTab}</span>
+                        </a>
+                      ) : null}
                     </article>
                   ) : null}
                 </dialog>
@@ -1120,14 +1134,26 @@ export default function App() {
             <section id="projects" className="region region-light region-quiet">
               <div className="region-inner">
                 <div className="section-head">
+                  <p className="num">05</p>
                   <h2>{t.projects.title}</h2>
                 </div>
                 <p className="section-lede">{t.projects.lede}</p>
+                <p className="project-featured-row">
+                  <a
+                    href="#hr-copilot-case"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      goHomeSection("hr-copilot-case");
+                    }}
+                  >
+                    {t.projects.featured}
+                  </a>
+                </p>
                 <div className="project-grid">
                   {PROJECTS.filter((project) => project.num !== "01").map((project) => (
                     <article className="project project-scan" key={project.href || project.liveHref || project.name}>
                       <header>
-                        <p className="ver">{project.category}</p>
+                        <p className="ver">{project.num} · {project.category}</p>
                         <h3>{project.name}</h3>
                       </header>
                       <p>

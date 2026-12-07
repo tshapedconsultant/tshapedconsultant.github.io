@@ -118,11 +118,11 @@ const NOSCRIPT_ES = `<noscript>
         <nav>
           <ul>
             <li><a href="/es/#services">Servicios</a></li>
-            <li><a href="/es/#hr-copilot-case">Demos</a></li>
+            <li><a href="/es/#hr-copilot-case">Demos en vivo</a></li>
             <li><a href="/es/#case-studies">Casos</a></li>
-            <li><a href="/es/whitepaper/">Recursos</a></li>
-            <li><a href="/es/#about">Sobre mí</a></li>
-            <li><a href="/es/#risk-check">Comprobar mi riesgo</a></li>
+            <li><a href="/es/governance/eu-ai-act-mapping">EU AI Act y DGOM™</a></li>
+            <li><a href="/es/whitepaper/">Whitepaper</a></li>
+            <li><a href="/es/#risk-check">Comprobar el riesgo del sistema</a></li>
             <li><a href="/" hreflang="en">EN</a></li>
           </ul>
         </nav>

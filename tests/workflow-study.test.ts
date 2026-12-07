@@ -77,14 +77,14 @@ test("snapshot scope and price stay on the catalogue", () => {
   const es = LADDER_ES.items.find((item) => item.id === "snapshot");
   const band = DIAGNOSTIC.bands.find((item) => item.id === "snapshot");
   const bandEs = DIAGNOSTIC_ES.bands.find((item) => item.id === "snapshot");
-  assert.equal(en.price, "From €2,495");
-  assert.equal(es.price, "Desde €2.495");
-  assert.match(en.deliverables.join(" "), /1-week delivery/);
-  assert.match(es.deliverables.join(" "), /1 semana/);
+  assert.equal(en.price, "€2,495");
+  assert.equal(es.price, "€2.495");
+  assert.match(en.deliverables.join(" "), /5 business days/);
+  assert.match(es.deliverables.join(" "), /5 días hábiles/);
   assert.match(en.description, /later engagement/);
   assert.match(band.limits.join(" "), /later engagement/);
-  assert.match(bandEs.kind, /1 semana/);
-  assert.equal(band.price, "From €2,495");
+  assert.match(bandEs.kind, /5 días hábiles/);
+  assert.equal(band.price, "€2,495");
 });
 
 test("routes, sitemap and fallback html include the new pages", () => {
