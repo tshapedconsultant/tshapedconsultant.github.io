@@ -4,6 +4,7 @@ import fs from "node:fs";
 import test from "node:test";
 
 import { pulseByPath } from "../src/data/pulseLibrary.ts";
+import { createVideoSlotQueue } from "../src/lib/videoSlot.js";
 import { jsonLdForPath, pageSeoFor } from "../src/seo.js";
 import {
   BUSINESS_LOGIC_PATH,
@@ -193,14 +194,30 @@ test("built flagship pages are real HTML with reciprocal head and semantic noscr
   }
 });
 
-test("home videos do not use the invalid loading attribute", () => {
+test("home videos do not download on first paint", () => {
   const app = fs.readFileSync("src/App.jsx", "utf8");
-  const videos = app.match(/<video[\s\S]*?<\/video>/g) || [];
-  assert.ok(videos.length >= 3);
-  for (const video of videos) {
-    assert.equal(video.includes("loading="), false);
-    assert.match(video, /preload="none"/);
-    assert.match(video, /\bwidth=/);
-    assert.match(video, /\bheight=/);
-  }
+  const video = fs.readFileSync("src/components/DeferredVideo.jsx", "utf8");
+  assert.equal(app.includes("<video"), false);
+  assert.equal(app.includes("<source"), false);
+  assert.equal(video.includes("<source"), false);
+  assert.equal(video.includes("loading="), false);
+  assert.match(video, /preload=\{armed \? "auto" : "none"\}/);
+  assert.match(video, /\bwidth=/);
+  assert.match(video, /\bheight=/);
+});
+
+test("only one demo video prefetches at a time", async () => {
+  const acquire = createVideoSlotQueue(1);
+  const releaseFirst = await acquire();
+  let secondGranted = false;
+  const second = acquire().then((release) => {
+    secondGranted = true;
+    return release;
+  });
+  await Promise.resolve();
+  assert.equal(secondGranted, false);
+  releaseFirst();
+  const releaseSecond = await second;
+  assert.equal(secondGranted, true);
+  releaseSecond();
 });

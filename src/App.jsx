@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import AiRuntimeRiskCheck from "./components/AiRuntimeRiskCheck";
+import DeferredVideo from "./components/DeferredVideo.jsx";
 import DiagnosticForm from "./components/DiagnosticForm.jsx";
 import Picture from "./components/Picture.jsx";
 import WhitepaperDownloadGate from "./components/WhitepaperDownloadGate.jsx";
@@ -988,26 +989,16 @@ export default function App() {
                     </div>
 
                     <figure className="project-demo hr-video-figure">
-                      <video
+                      <DeferredVideo
                         key={`hr-featured-${locale}`}
-                        controls
-                        playsInline
-                        preload="none"
+                        src={FEATURED_HR_COPILOT.video}
                         poster={FEATURED_HR_COPILOT.poster}
                         width={1280}
                         height={800}
-                      >
-                        <source src={FEATURED_HR_COPILOT.video} type="video/mp4" />
-                        {FEATURED_HR_COPILOT.captions ? (
-                          <track
-                            kind="subtitles"
-                            src={FEATURED_HR_COPILOT.captions}
-                            srcLang="es"
-                            label={t.captionsEs}
-                            default
-                          />
-                        ) : null}
-                      </video>
+                        label={FEATURED_HR_COPILOT.videoCaption}
+                        captions={FEATURED_HR_COPILOT.captions}
+                        captionsLabel={t.captionsEs}
+                      />
                       <figcaption>{FEATURED_HR_COPILOT.videoCaption}</figcaption>
                     </figure>
                   </div>
@@ -1190,42 +1181,29 @@ export default function App() {
                         ) : null}
                         {project.video ? (
                           <figure className="project-demo">
-                            <video
+                            <DeferredVideo
                               key={locale}
-                              controls
-                              playsInline
-                              preload="none"
+                              src={project.video}
                               poster={project.poster}
                               width={project.videoWidth || 1280}
                               height={project.videoHeight || 806}
-                            >
-                              <source src={project.video} type="video/mp4" />
-                              {project.captions ? (
-                                <track
-                                  kind="subtitles"
-                                  src={project.captions}
-                                  srcLang="es"
-                                  label={t.captionsEs}
-                                  default
-                                />
-                              ) : null}
-                            </video>
+                              label={project.videoCaption}
+                              captions={project.captions}
+                              captionsLabel={t.captionsEs}
+                            />
                             <figcaption>{project.videoCaption}</figcaption>
                           </figure>
                         ) : null}
                         {project.schemaVideo ? (
                           <figure className="project-demo">
-                            <video
+                            <DeferredVideo
                               key={`${locale}-schema`}
-                              controls
-                              playsInline
-                              preload="none"
+                              src={project.schemaVideo}
                               poster={project.schemaPoster}
                               width={project.schemaVideoWidth || project.videoWidth || 1600}
                               height={project.schemaVideoHeight || project.videoHeight || 948}
-                            >
-                              <source src={project.schemaVideo} type="video/mp4" />
-                            </video>
+                              label={project.schemaCaption}
+                            />
                             <figcaption>{project.schemaCaption}</figcaption>
                           </figure>
                         ) : null}

@@ -2251,6 +2251,20 @@ a:hover {
   border: 1px solid var(--border);
 }
 
+.deferred-video {
+  position: relative;
+}
+
+.deferred-video-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  background: var(--navy-900);
+}
+
 .project-demo video::cue {
   background: rgba(6, 20, 45, 0.86);
   color: #fff;
